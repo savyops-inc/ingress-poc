@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: haproxy-ingress
+  namespace: ingress-poc
+  annotations:
+    haproxy.org/ssl-redirect: "true"
+    haproxy.org/proxy-body-size: "50m"
+    haproxy.org/timeout-client: "50s"
+spec:
+  ingressClassName: haproxy
+  rules:
+  - host: haproxy.poc.savyops.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: web-service
+            port:
+              number: 80

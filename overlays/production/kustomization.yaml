@@ -1,0 +1,13 @@
+resources:
+  - ../../../base
+  - ../../../controllers/haproxy/ingress.yaml
+  - ../../../controllers/f5-nginx/gateway.yaml
+
+patches:
+  - target:
+      kind: Deployment
+      name: web-demo
+    patch: |-
+      - op: replace
+        path: /spec/replicas
+        value: 5
